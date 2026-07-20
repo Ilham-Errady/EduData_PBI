@@ -1,77 +1,239 @@
-
 # 📊 Dashboard de Pilotage Académique & Performance Éducative
 
-## 📑 Présentation du Projet
+## 📖 Présentation du projet
 
-Ce projet consiste en la conception et le développement d'une solution de Business Intelligence (BI) complète sur **Power BI** pour analyser, piloter et optimiser la performance globale d'un établissement académique. L'objectif est de centraliser les données relatives aux **élèves**, aux **enseignants**, et aux **cours**, afin d'apporter des éclairages stratégiques (Insights) permettant de lutter contre l'échec scolaire, d'optimiser la charge enseignante et de fiabiliser les données.
+Ce projet consiste à concevoir un tableau de bord interactif avec Power BI permettant de suivre et d'analyser la performance d'un établissement scolaire. Il s'adresse aux responsables pédagogiques, aux enseignants et à la direction. Le tableau de bord centralise les données des élèves, des enseignants et des cours afin de faciliter le suivi des indicateurs clés et d'améliorer la prise de décision.
 
----
-
-## 🛠️ Architecture de la Solution
-
-### 1. Profilage & Nettoyage des Données (Power Query)
-
-Une phase rigoureuse d'exploration (Data Profiling) a été menée pour identifier les anomalies au sein des sources de données raw (`students.csv`, `teachers.csv`, `courses.csv`).
-
-* **Imputation des valeurs manquantes :** Traitement des données vides détectées sur les notes (`average_grade`, `grade`) et les absences (`absences_count`).
-* **Cohérence logique :** Alignement dynamique entre les notes numériques et le statut binaire de réussite (`pass_fail`).
-* **Typage strict :** Standardisation des dimensions temporelles au format `Date` (`birth_date`, `enrollment_date`, `hire_date`).
-
-### 2. Modélisation des Données (Modèle en Étoile)
-
-Le modèle de données a été structuré selon les meilleures pratiques du Modern Data Stack pour optimiser les performances des calculs DAX :
-
-* **Table de Faits :** `courses` (centralisant les sessions de cours, heures effectuées et notes).
-* **Tables de Dimensions :** `students` (profils des élèves), `teachers` (corps enseignant) et `DimDate` (table calendrier générée pour le suivi temporel).
-* **Organisation :** Centralisation exclusive de toutes les mesures calculées au sein d'un dossier dédié nommé `_Mesures`.
+L'objectif principal est de transformer des données brutes en informations exploitables grâce à des visualisations interactives et des indicateurs de performance (KPI).
 
 ---
 
-## 📈 Structure du Rapport Power BI
+# 🎯 Problématique
 
-Le rapport interactif est articulé autour de **3 pages analytiques majeures** respectant une charte graphique épurée et *Minimalist* (visuels espacés, suppression des axes redondants, palettes soft) :
+Les établissements scolaires disposent souvent de nombreuses données réparties dans plusieurs fichiers, ce qui rend leur exploitation difficile et limite la qualité du suivi pédagogique.
 
-### 🗂️ Page 1 : Vue Élèves (Performance & Profils)
-
-* **KPIs stratégiques :** Nombre total d'élèves, Moyenne générale globale, Taux de réussite global (%), et Volume total d'absences cumulées.
-* **Analyses Graphiques :**
-  * Répartition des élèves par niveau scolaire et par section (*Clustered bar chart*).
-  * Corrélation entre le taux d'absentéisme et la moyenne générale des élèves (*Scatter chart*).
-* **Tableau de Pilotage :** Liste exhaustive des élèves identifiés **"À Risque"** (filtrés dynamiquement sur un fort taux d'absentéisme couplé à une moyenne critique).
-
-### 🗂️ Page 2 : Vue Enseignants (Charge & Évaluation)
-
-* **KPIs stratégiques :** Nombre total d'enseignants actifs, Ancienneté moyenne (calculée dynamiquement depuis la date de recrutement), Volume d'heures hebdomadaires moyennes, et Note d'évaluation managériale moyenne.
-* **Analyses Graphiques :**
-  * Répartition du corps enseignant par matière enseignée et par type de contrat (CDI/CDD).
-  * Analyse de la distribution des notes d'évaluation via un histogramme ajusté de manière catégorique.
-* **Tableau de Pilotage :** Analyse dynamique permettant d'isoler en un clic le Top 5 et le Flop 5 des enseignants selon leur note de performance.
-
-### 🗂️ Page 3 : Vue Cours & Résultats
-
-* **KPIs stratégiques :** Nombre de cours dispensés, Taux de réalisation moyen du programme (%), et Taux de réussite global par semestre.
-* **Analyses Graphiques :**
-  * Proportion de Réussite/Échec empilée à 100% par matière enseignante.
-  * Courbe d'évolution temporelle des notes moyennes analysable par année et par semestre (*Line chart* ordonné chronologiquement).
-* **Tableau de Pilotage :** Extraction automatique des matières d'excellence ayant enregistré une moyenne générale supérieure ou égale à **12/20**.
+La solution proposée consiste à nettoyer, structurer et analyser ces données dans Power BI afin de fournir un tableau de bord interactif permettant d'identifier rapidement les performances, les difficultés et les axes d'amélioration.
 
 ---
 
-## 🕹️ Interactivité & Filtres Dynamiques
+# 🚀 Fonctionnalités principales
 
-Pour offrir une expérience utilisateur fluide et granulaire, le dashboard intègre :
-
-* **Slicers Synchronisés :** Filtrage global par *Année scolaire*, *Niveau scolaire*, *Matière*, *Type de contrat*, et *Semestre* configurés sous forme de menus déroulants (Dropdowns).
-* **Boutons de Réinitialisation (Reset Buttons) :** Ajout sur chaque page d'un bouton d'action relié à un *Selected Visuals Bookmark* permettant de vider instantanément l'ensemble des filtres appliqués sans altérer la mise en page.
-
----
-
-## 💡 Principaux Insights & Recommandations Stratégiques
-
-1. **Alerte Absences :** Le graphique de corrélation démontre un impact direct et immédiat de l'absentéisme sur la chute des notes dès le dépassement d'un certain seuil critique. **Action :** Implémenter un système de détection précoce des absences pour déclencher un tutorat de remédiation.
-2. **Soutien Pédagogique Ciblé :** Les matières scientifiques affichent le taux d'échec le plus élevé parallèlement à un léger retard dans la complétude du programme. **Action :** Réallouer des heures de soutien spécifiques sur ces modules.
-3. **Équilibrage de la Charge Enseignante :** Une disparité est observée entre la charge de certains contrats CDD (sous-chargés) et CDI (proches de la saturation). **Action :** Procéder à une redistribution équitable des volumes horaires hebdomadaires pour optimiser l'engagement et la notation managériale globale.
+- Nettoyer et transformer les données avec Power Query.
+- Construire un modèle de données en étoile.
+- Calculer les KPI avec DAX.
+- Suivre les performances des élèves.
+- Analyser la charge de travail des enseignants.
+- Visualiser les résultats des cours.
+- Filtrer les données par année scolaire, niveau, matière, contrat et semestre.
+- Identifier les élèves à risque.
+- Générer des indicateurs de réussite et d'absentéisme.
 
 ---
 
-*Développé dans le cadre du livrable de spécialisation avancée en Data Analytics.*
+# 🛠️ Technologies utilisées
+
+| Technologie  | Utilisation                              |
+| ------------ | ---------------------------------------- |
+| Power BI     | Création du tableau de bord interactif  |
+| Power Query  | Nettoyage et transformation des données |
+| DAX          | Calcul des KPI et mesures                |
+| Excel / CSV  | Source des données                      |
+| Git & GitHub | Gestion des versions du projet           |
+
+---
+
+# 📂 Structure du projet
+
+```
+EduData_PBI/
+│
+├── Data/
+│   ├── students.csv
+│   ├── teachers.csv
+│   └── courses.csv
+│
+├── Dashboard/
+│   └── EduData.pbix
+│
+├── Images/
+│   ├── dashboard1.png
+│   ├── dashboard2.png
+│   └── dashboard3.png
+│
+└── README.md
+```
+
+---
+
+# ⚙️ Installation
+
+## Prérequis
+
+- Power BI Desktop
+- Git
+- Windows 10 ou supérieur
+
+---
+
+## Cloner le dépôt
+
+```bash
+git clone https://github.com/Ilham-Errady/EduData_PBI.git
+```
+
+---
+
+## Accéder au dossier
+
+```bash
+cd EduData_PBI
+```
+
+---
+
+## Ouvrir le projet
+
+Ouvrir le fichier **EduData.pbix** avec **Power BI Desktop**.
+
+Aucune installation supplémentaire n'est nécessaire.
+
+---
+
+# 📊 Tableau de bord
+
+Le rapport est composé de trois pages principales.
+
+## 📚 Vue Élèves
+
+Cette page permet de suivre :
+
+- Nombre total d'élèves
+- Moyenne générale
+- Taux de réussite
+- Nombre total d'absences
+- Élèves à risque
+- Répartition par niveau scolaire
+
+---
+
+## 👨‍🏫 Vue Enseignants
+
+Cette page permet de visualiser :
+
+- Nombre d'enseignants
+- Ancienneté moyenne
+- Charge horaire
+- Évaluation moyenne
+- Répartition par matière
+- Top 5 et Flop 5 enseignants
+
+---
+
+## 📖 Vue Cours
+
+Cette page présente :
+
+- Nombre total de cours
+- Taux de réalisation
+- Taux de réussite
+- Évolution des notes
+- Matières les plus performantes
+
+---
+
+# 📈 KPI utilisés
+
+- Nombre total d'élèves
+- Nombre d'enseignants
+- Nombre de cours
+- Moyenne générale
+- Taux de réussite
+- Nombre d'absences
+- Ancienneté moyenne
+- Charge horaire moyenne
+- Taux de réalisation du programme
+
+---
+
+# 📷 Captures d'écran
+
+## Accueil
+
+```md
+![Accueil](Images/dashboard1.png)
+```
+
+Cette vue présente les principaux indicateurs de performance.
+
+---
+
+## Analyse des élèves
+
+```md
+![Elèves](Images/dashboard2.png)
+```
+
+Cette page montre les performances des élèves ainsi que leur taux d'absentéisme.
+
+---
+
+## Analyse des enseignants
+
+```md
+![Enseignants](Images/dashboard3.png)
+```
+
+Cette vue permet d'analyser la charge de travail et les performances des enseignants.
+
+---
+
+# 👩‍💻 Contribution personnelle
+
+J'ai réalisé l'intégralité du projet.
+
+Mes principales contributions sont :
+
+- Nettoyage et préparation des données avec Power Query.
+- Conception du modèle en étoile.
+- Création des relations entre les tables.
+- Développement des mesures DAX.
+- Création des tableaux de bord interactifs.
+- Développement des filtres dynamiques.
+- Analyse des résultats.
+- Formulation des recommandations.
+
+---
+
+# ⚠️ Difficultés rencontrées
+
+## Gestion des données manquantes
+
+Certaines colonnes contenaient des valeurs nulles ou incohérentes.
+
+J'ai utilisé Power Query pour nettoyer les données avant leur intégration dans Power BI.
+
+Cette étape m'a permis de mieux comprendre l'importance de la qualité des données.
+
+---
+
+## Optimisation du modèle
+
+Le modèle initial ralentissait certains calculs DAX.
+
+J'ai adopté une modélisation en étoile afin d'améliorer les performances du rapport.
+
+Cette expérience m'a permis de mieux comprendre les bonnes pratiques de modélisation dans Power BI.
+
+---
+
+# 💡 Améliorations possibles
+
+Dans une prochaine version, je pourrais :
+
+- Connecter le tableau de bord à une base SQL.
+- Automatiser l'actualisation des données.
+- Ajouter des prévisions à l'aide du Machine Learning.
+- Publier le tableau de bord sur Power BI Service.
+- Ajouter un système d'alertes automatiques.
+
+Ces améliorations permettraient de rendre le tableau de bord encore plus performant et adapté à une utilisation en temps réel.
